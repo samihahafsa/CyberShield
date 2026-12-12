@@ -1,72 +1,209 @@
-# CyberShield
+# CyberShield – Virtual City Network Security Simulator
 
-**Project Overview:**
+A C++ console-based cybersecurity simulator that allows users to monitor a virtual city network, detect simulated security incidents, prioritise alerts and respond to threats using a limited security budget.
 
-CyberShield is a terminal-based C++17 cybersecurity project  where the user acts as the 
-Cyber Defense Administrator of a virtual city. The city's network , including a Bank, Hospital, 
-University, Government Center and Data Center, is represented as a graph containing 
-different servers, databases and PCs. The program simulates incidents like abnormal traffic, 
-malware spread and suspicious logins, and the detention system generates alerts. The 
-administrator checks each alert and has to make decisions such as isolating a node, adding 
-a firewall rule, rate limiting or recovering the affected node.The actions and events are 
-recorded, and a final report shows the user’s performance . The project is made only for 
-educational purposes. It does not use real network connections or interact with real systems. 
+## Overview
 
-**Problem Statement:**
-Students often learn Cybersecurity concepts (intrusion detection, firewalls, incident 
-response) and C++ concepts (OOP, STL, graph algorithms, file handling) separately. 
-Practicing these concepts on real systems can be unsafe or impractical for students. Also, 
-theory-based examples do not allow students to see how detection, response and recovery 
-work together when there are limited resources. This project provides a safe environment 
-where students can see simulated incidents, make defensive decisions and observe the 
-results of their actions. It also demonstrates good software design through modular classes, 
-OOP, data structures, algorithms and file handling.  
+CyberShield is an educational network security simulator developed using C++17. It represents a virtual city network containing nine interconnected devices, including routers, servers, workstations, a database server and a firewall.
 
-**Objectives:**
+The system generates simulated security incidents, monitors changes in device activity and identifies unusual behaviour through threshold-based anomaly detection. Users act as Cyber Defence Administrators and choose appropriate responses based on alert severity and the available security budget.
 
-1. Model a virtual city network using a graph (adjacency list) with different node classes: 
-Workstation, Server, DatabaseServer, Router and Firewall.  
-2. Simulate incidents step-by-step using events and a seeded random generator so that 
-the same seed produces the same session.  
-3. Detect anomalies by comparing normal values with current values and give each 
-alert a severity level (LOW, MEDIUM, HIGH, CRITICAL). Alerts will be arranged 
-using a priority queue.  
-4. Allow the administrator to respond to incidents using investigation, isolation, firewall 
-rules, rate limiting and recovery while managing a limited security budget. The 
-system will then verify whether the response was successful.  
-5. Apply graph algorithms such as BFS for infection spread and reachability, DFS for 
-finding connected parts of the network, and Dijkstra for finding the lowest-latency and 
-propagation paths.  
-6. Record system activity and generate reports: Write an audit log (.txt /.csv) and 
-generate a final report showing detection rate, containment rate, uptime and 
-response efficiency.  
-7. Use basic engineering practices such as modular design, input validation, exception 
-handling and deterministic testing.
+CyberShield provides a practical way to understand network security concepts, incident handling, graph algorithms and resource management in a safe environment.
 
-**Input:** Seed value,network nodes,incidents,Alert and administration actions.   
-**Output:** Alert details, node status,response results,audit log and final performance 
-report.
+## Features
 
-**Steps to Achieve the objectives:** 
+- **Virtual Network Simulation:** Models nine network devices connected through a weighted graph.
+- **Incident Generation:** Generates security incidents using a seeded random number generator.
+- **Anomaly Detection:** Identifies unusual CPU usage, network traffic and connection counts.
+- **Alert Prioritisation:** Organises alerts using a priority queue based on severity.
+- **Incident Response:** Provides investigation, isolation, firewall rules, rate limiting and recovery.
+- **Security Budget:** Manages a fixed budget of 1,000 units for response actions.
+- **Graph Algorithms:** Implements BFS, DFS and Dijkstra's algorithm for network analysis.
+- **Network Monitoring:** Displays device information, security status and network activity.
+- **Audit Logging:** Records session activities in TXT and CSV formats.
+- **Performance Report:** Displays a summary of incidents, alerts, response actions and session results.
 
- 1. Create the virtual city network using graph and different node classes. 
- 2. Generate repeatable security incidents using a seeded random generator. 
- 3. Detect anomalies and prioritize alerts based on severity. 
- 4. Investigate incidents and apply isolation, firewall, rate limiting or recovery. 
- 5. Use BFS, DFS and Dijkstra to analyze network connectivity and paths. 
- 6. Record activities in TXT/CSV and generate the final performance report.
-    
-**Conclusion:**  
-CyberShield provides a safe environment to learn cybersecurity through a 
-simulated network. The project combines C++17, OOP, graph algorithms and 
-incident response to detect threats and apply defensive actions. Overall, it 
-helps students gain practical knowledge of cybersecurity and software 
-development without using any real network system.
+## Virtual Network
 
-**References:**
+The simulated network contains nine devices:
 
-● C++17 / cppreference 
-● GeeksforGeeks – Graph Algorithms 
-● NIST Cybersecurity Framework 
-● Computer Security: Principles and Practice 
-● C++ Standard Template Library (STL) 
+| ID | Device | Type |
+|---|---|---|
+| 0 | EdgeFirewall | Firewall |
+| 1 | CoreRouter | Router |
+| 2 | DMZRouter | Router |
+| 3 | WebServer | Server |
+| 4 | MailServer | Server |
+| 5 | CityDB | Database Server |
+| 6 | WS_Finance | Workstation |
+| 7 | WS_HR | Workstation |
+| 8 | WS_Eng | Workstation |
+
+The network uses an adjacency-list representation with weighted connections to represent link latency.
+
+## Detection and Severity Levels
+
+CyberShield evaluates three measurements for each device:
+
+- CPU usage
+- Network traffic
+- Active connections
+
+Based on the deviation from normal baseline values, the detector assigns one of four severity levels:
+
+| Severity | Meaning |
+|---|---|
+| LOW | Minor unusual activity |
+| MEDIUM | Moderate unusual activity |
+| HIGH | Significant unusual activity |
+| CRITICAL | Severe unusual activity |
+
+Alerts are arranged so that higher-severity alerts are handled first.
+
+## Available Response Actions
+
+The administrator can choose from the following actions:
+
+| Action | Cost |
+|---|---:|
+| Investigate | 0 units |
+| Isolate | 150 units |
+| Add Firewall Rule | 80 units |
+| Apply Rate Limit | 60 units |
+| Recover | 200 units |
+| Skip Alert | Free |
+| Skip All Alerts | Free |
+
+The total security budget is limited to 1,000 units per session.
+
+## Graph Algorithms
+
+CyberShield uses three graph algorithms to analyse the virtual network:
+
+- **Breadth-First Search (BFS):** Identifies reachable devices and finds paths with the fewest connections.
+- **Depth-First Search (DFS):** Identifies connected components in the network.
+- **Dijkstra's Algorithm:** Finds the route with the lowest total link latency.
+
+These algorithms help demonstrate how isolating a device affects network connectivity and routing.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| C++17 | Main programming language |
+| GNU GCC | C++ compiler |
+| Code::Blocks | Development environment |
+| Standard Template Library (STL) | Containers and algorithms |
+| Windows API (`windows.h`) | Windows console support |
+
+No external libraries or database systems are required.
+
+## Project Structure
+
+```text
+CyberShield/
+│
+├── main.cpp       # Main C++ source code
+└── README.md      # Project documentation
+```
+
+The complete application is implemented in a single C++ source file.
+
+## Getting Started
+
+### Requirements
+
+- Windows, Linux or another compatible operating system
+- A C++ compiler with C++17 support
+- A terminal that supports ANSI colours and UTF-8 characters
+
+### Compilation
+
+If you have GCC installed, open a terminal in the project directory and run:
+
+**Windows:**
+
+```bash
+g++ -std=c++17 main.cpp -o CyberShield.exe
+```
+
+**Linux:**
+
+```bash
+g++ -std=c++17 main.cpp -o CyberShield
+```
+
+### Running the Program
+
+**Windows:**
+
+```bash
+CyberShield.exe
+```
+
+**Linux:**
+
+```bash
+./CyberShield
+```
+
+You can also open the project in Code::Blocks, build it and run it using the IDE.
+
+## How to Use
+
+1. Start the program.
+2. Enter a random seed and the number of incidents.
+3. View the virtual network and its current device statuses.
+4. Run the detection step to generate and prioritise security alerts.
+5. Review the alerts and select appropriate response actions.
+6. Monitor how your actions affect the network and remaining budget.
+7. Run the graph analysis to examine connectivity and routing.
+8. Finish the session to generate the final performance report and audit logs.
+
+## Project Limitations
+
+CyberShield is designed for educational simulation rather than real-world network protection.
+
+- It does not monitor actual network traffic or capture packets.
+- All generated incidents take effect during the first detection step.
+- Incidents do not spread between devices.
+- Different incident types currently share the same numerical effect.
+- Detection uses fixed thresholds and predefined baseline values.
+- The network topology is fixed and cannot be customised during a session.
+
+## Future Improvements
+
+Possible improvements include:
+
+- Introducing step-by-step incident generation.
+- Simulating incident propagation between connected devices.
+- Giving different incident types unique effects.
+- Improving anomaly detection with adaptive thresholds.
+- Adding configurable network topologies.
+- Improving audit logging and reporting options.
+
+## Educational Purpose
+
+This project demonstrates how C++ programming concepts can be applied to network security simulation. It combines object-oriented programming, data structures, random number generation, file handling, priority queues and graph algorithms in one application.
+
+**CyberShield is a simulation only. It does not perform real network monitoring, intrusion detection or cyberattacks.**
+
+## Authors
+
+Developed by:
+
+| Team Member | Assigned Tasks |
+|---|---|
+| **Samiha Hafsa Sneha** | Project Proposal, Backend Development, Report Writing |
+| **Abida Jahan Nina** | Project Proposal Writing, Report Writing |
+| **Rafsan Jani Ratan** | Methodology Writing, Report Writing |
+| **Affan Bin Alam Sami** | Report Writing |
+| **Tasmia Tahmid Prova** | Report Writing |
+
+**Course:** CSE 100 – Software Development Project 1  
+**Department:** Computer Science and Engineering (CSE)  
+**Institution:** Bangladesh University of Business and Technology (BUBT)
+
+**Project:** CyberShield – Virtual City Network Security Simulator
+
+**Language:** C++17
