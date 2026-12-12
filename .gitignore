@@ -1,0 +1,24 @@
+# Compiled executable files
+*.exe
+*.o
+*.obj
+
+# Code::Blocks temporary files
+*.layout
+*.depend
+
+# Build folders
+bin/
+obj/
+
+# Log files
+audit_log.txt
+*.log
+
+# Backup files
+*.bak
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+
